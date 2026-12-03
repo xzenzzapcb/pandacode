@@ -1,0 +1,542 @@
+[
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 1440,
+      "height": 940
+    },
+    "document": {
+      "width": 1440,
+      "height": 940
+    },
+    "horizontalOverflow": false,
+    "workspace": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 940
+    },
+    "sidebar": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 235,
+      "height": 940
+    },
+    "mainPane": {
+      "visible": true,
+      "x": 235,
+      "y": 8,
+      "width": 903,
+      "height": 924
+    },
+    "conversation": {
+      "visible": true,
+      "x": 235,
+      "y": 47,
+      "width": 903,
+      "height": 885
+    },
+    "inspector": {
+      "visible": true,
+      "x": 1146,
+      "y": 8,
+      "width": 286,
+      "height": 924
+    },
+    "composer": {
+      "visible": true,
+      "x": 265,
+      "y": 736,
+      "width": 843,
+      "height": 179
+    }
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 1100,
+      "height": 800
+    },
+    "document": {
+      "width": 1100,
+      "height": 800
+    },
+    "horizontalOverflow": false,
+    "workspace": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 1100,
+      "height": 800
+    },
+    "sidebar": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 205,
+      "height": 800
+    },
+    "mainPane": {
+      "visible": true,
+      "x": 205,
+      "y": 8,
+      "width": 625,
+      "height": 784
+    },
+    "conversation": {
+      "visible": true,
+      "x": 205,
+      "y": 47,
+      "width": 625,
+      "height": 745
+    },
+    "inspector": {
+      "visible": true,
+      "x": 838,
+      "y": 8,
+      "width": 254,
+      "height": 784
+    },
+    "composer": {
+      "visible": true,
+      "x": 225,
+      "y": 596,
+      "width": 585,
+      "height": 179
+    }
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 920,
+      "height": 800
+    },
+    "document": {
+      "width": 920,
+      "height": 800
+    },
+    "horizontalOverflow": false,
+    "workspace": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 920,
+      "height": 800
+    },
+    "sidebar": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 195,
+      "height": 800
+    },
+    "mainPane": {
+      "visible": true,
+      "x": 195,
+      "y": 8,
+      "width": 717,
+      "height": 784
+    },
+    "conversation": {
+      "visible": true,
+      "x": 195,
+      "y": 47,
+      "width": 717,
+      "height": 745
+    },
+    "inspector": {
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "composer": {
+      "visible": true,
+      "x": 215,
+      "y": 596,
+      "width": 677,
+      "height": 179
+    }
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 650,
+      "height": 800
+    },
+    "document": {
+      "width": 650,
+      "height": 800
+    },
+    "horizontalOverflow": false,
+    "workspace": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 650,
+      "height": 800
+    },
+    "sidebar": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 58,
+      "height": 800
+    },
+    "mainPane": {
+      "visible": true,
+      "x": 58,
+      "y": 0,
+      "width": 592,
+      "height": 800
+    },
+    "conversation": {
+      "visible": true,
+      "x": 58,
+      "y": 55,
+      "width": 592,
+      "height": 745
+    },
+    "inspector": {
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "composer": {
+      "visible": true,
+      "x": 70,
+      "y": 604,
+      "width": 568,
+      "height": 179
+    }
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 480,
+      "height": 844
+    },
+    "document": {
+      "width": 480,
+      "height": 844
+    },
+    "horizontalOverflow": false,
+    "workspace": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 480,
+      "height": 844
+    },
+    "sidebar": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 58,
+      "height": 844
+    },
+    "mainPane": {
+      "visible": true,
+      "x": 58,
+      "y": 0,
+      "width": 422,
+      "height": 844
+    },
+    "conversation": {
+      "visible": true,
+      "x": 58,
+      "y": 55,
+      "width": 422,
+      "height": 789
+    },
+    "inspector": {
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "composer": {
+      "visible": true,
+      "x": 70,
+      "y": 648,
+      "width": 398,
+      "height": 179
+    }
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 1440,
+      "height": 940
+    },
+    "document": {
+      "width": 1440,
+      "height": 940
+    },
+    "horizontalOverflow": false,
+    "workspace": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 940
+    },
+    "sidebar": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 235,
+      "height": 940
+    },
+    "mainPane": {
+      "visible": true,
+      "x": 235,
+      "y": 8,
+      "width": 903,
+      "height": 924
+    },
+    "conversation": {
+      "visible": true,
+      "x": 235,
+      "y": 47,
+      "width": 903,
+      "height": 885
+    },
+    "inspector": {
+      "visible": true,
+      "x": 1146,
+      "y": 8,
+      "width": 286,
+      "height": 924
+    },
+    "composer": {
+      "visible": true,
+      "x": 265,
+      "y": 736,
+      "width": 843,
+      "height": 179
+    }
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 1100,
+      "height": 800
+    },
+    "document": {
+      "width": 1100,
+      "height": 800
+    },
+    "horizontalOverflow": false,
+    "workspace": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 1100,
+      "height": 800
+    },
+    "sidebar": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 205,
+      "height": 800
+    },
+    "mainPane": {
+      "visible": true,
+      "x": 205,
+      "y": 8,
+      "width": 625,
+      "height": 784
+    },
+    "conversation": {
+      "visible": true,
+      "x": 205,
+      "y": 47,
+      "width": 625,
+      "height": 745
+    },
+    "inspector": {
+      "visible": true,
+      "x": 838,
+      "y": 8,
+      "width": 254,
+      "height": 784
+    },
+    "composer": {
+      "visible": true,
+      "x": 225,
+      "y": 596,
+      "width": 585,
+      "height": 179
+    }
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 920,
+      "height": 800
+    },
+    "document": {
+      "width": 920,
+      "height": 800
+    },
+    "horizontalOverflow": false,
+    "workspace": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 920,
+      "height": 800
+    },
+    "sidebar": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 195,
+      "height": 800
+    },
+    "mainPane": {
+      "visible": true,
+      "x": 195,
+      "y": 8,
+      "width": 717,
+      "height": 784
+    },
+    "conversation": {
+      "visible": true,
+      "x": 195,
+      "y": 47,
+      "width": 717,
+      "height": 745
+    },
+    "inspector": {
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "composer": {
+      "visible": true,
+      "x": 215,
+      "y": 596,
+      "width": 677,
+      "height": 179
+    }
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 650,
+      "height": 800
+    },
+    "document": {
+      "width": 650,
+      "height": 800
+    },
+    "horizontalOverflow": false,
+    "workspace": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 650,
+      "height": 800
+    },
+    "sidebar": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 58,
+      "height": 800
+    },
+    "mainPane": {
+      "visible": true,
+      "x": 58,
+      "y": 0,
+      "width": 592,
+      "height": 800
+    },
+    "conversation": {
+      "visible": true,
+      "x": 58,
+      "y": 55,
+      "width": 592,
+      "height": 745
+    },
+    "inspector": {
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "composer": {
+      "visible": true,
+      "x": 70,
+      "y": 604,
+      "width": 568,
+      "height": 179
+    }
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 480,
+      "height": 844
+    },
+    "document": {
+      "width": 480,
+      "height": 844
+    },
+    "horizontalOverflow": false,
+    "workspace": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 480,
+      "height": 844
+    },
+    "sidebar": {
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "width": 58,
+      "height": 844
+    },
+    "mainPane": {
+      "visible": true,
+      "x": 58,
+      "y": 0,
+      "width": 422,
+      "height": 844
+    },
+    "conversation": {
+      "visible": true,
+      "x": 58,
+      "y": 55,
+      "width": 422,
+      "height": 789
+    },
+    "inspector": {
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "composer": {
+      "visible": true,
+      "x": 70,
+      "y": 648,
+      "width": 398,
+      "height": 179
+    }
+  }
+]
