@@ -16,6 +16,7 @@ Phases 1–7 are accepted within the documented browser-preview and automated-te
 |---|---|
 | `npm test` | PASS — 1,792 passed, 25 skipped, 0 failed (1,817 total) |
 | `npm run build` | PASS — TypeScript and Vite production build |
+| `npm run test:release` | PASS — 111/111 release and installer checks |
 | `tests/layout-preferences.spec.ts` | PASS — 41/41, including both long-thread resize cases |
 | Focused Playwright workspace/navigation suites | PASS — 113/113 |
 | UI redesign Thai + responsive matrix | PASS — 2/2; 10 Light/Dark viewport combinations |
@@ -38,6 +39,6 @@ Browser preview fixtures and Chromium do not establish real-provider behavior or
 ## Git and release disposition
 
 - Branch is ahead of `origin/main` and 0 commits behind; exact ahead count is intentionally left to GitHub as the branch receives review follow-ups.
-- Working tree was clean before this audit; generated screenshot changes were restored.
+- Working tree is clean after the audit and generated screenshot artifacts were restored.
 - Draft PR #1 is open for review: https://github.com/xzenzzapcb/pandacode/pull/1.
 - No merge, release or native-platform acceptance is claimed. GitHub Actions checks are still not appearing for this fork's PR and require repository Actions/permissions investigation. Do not merge until CI/review and platform acceptance are resolved.
