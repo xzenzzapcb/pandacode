@@ -42,3 +42,27 @@ Browser preview fixtures and Chromium do not establish real-provider behavior or
 - Working tree is clean after the audit and generated screenshot artifacts were restored.
 - Draft PR #1 is open for review: https://github.com/xzenzzapcb/pandacode/pull/1.
 - No merge, release or native-platform acceptance is claimed. GitHub Actions checks are still not appearing for this fork's PR and require repository Actions/permissions investigation. Do not merge until CI/review and platform acceptance are resolved.
+
+## Workspace shell implementation follow-up — 2026-12-03
+
+The earlier Result statement above is superseded by this implementation follow-up. A real production UI layer is now present and imported by `src/main.ts`:
+
+- `src/redesign/workspace.css` adds the inset navigation surface, semantic header/inspector separators, and a raised composer surface with a visible focus treatment.
+- The new rules preserve existing responsive column sizing and narrow-screen rail behavior; reduced-transparency, increased-contrast and reduced-motion fallbacks are included.
+- The CSS is part of the production `main.ts` import graph, not a preview-only fixture.
+
+| Follow-up check | Result |
+|---|---|
+| `npm run build` | PASS — TypeScript and Vite production build |
+| `npm test` | PASS — 1,792 passed, 25 skipped, 0 failed |
+| Focused Playwright workspace/layout/sidebar run | 72 passed; one long-thread resize timing assertion was transiently missed |
+| Isolated rerun of the transient resize case | PASS — 1/1 |
+| `npm run package` | PASS — macOS arm64 PandaCode.app bundle, 68.73 MiB |
+| Local installation | PASS — `/Applications/PandaCode.app`; build/install executable hashes matched immediately after copy, before the app's startup local-signing step |
+| Launch | PASS — installed app process and crash guard observed running |
+
+The app's startup local-signing step changes the executable bytes after launch, so the pre-launch copy hash is the correct install-copy comparison; post-launch hashes are not expected to remain byte-identical.
+
+Native visual acceptance is still **pending**: this environment could not capture the live macOS display (`screencapture` reported that it could not create an image from the display). The user must inspect the running native window or provide a screenshot before we mark the visual gate accepted. The app is installed and running, but this is not a claim that the redesign is complete or visually accepted. Windows WebView2, macOS accessibility/IME/VoiceOver and GitHub Actions registration remain pending.
+
+Implementation commit: `87d6f19e` (`style: apply premium workspace shell redesign`), pushed to `feature/ui-redesign/minimal-premium`.
