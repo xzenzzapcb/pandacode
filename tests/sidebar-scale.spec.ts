@@ -27,7 +27,7 @@ test('sidebar task rows keep default-scale heights and do not overlap at --ui-sc
   const atDefault = await measure();
   expect(atDefault.topHeight).toBeCloseTo(20, 1);
   expect(atDefault.headHeight).toBeCloseTo(18, 1);
-  expect(atDefault.rowHeight).toBeCloseTo(49, 1);
+  expect(atDefault.rowHeight).toBeCloseTo(45, 1);
   expect(atDefault.topBottom).toBeLessThanOrEqual(atDefault.headTop + 0.5);
 
   await page.evaluate(() => document.documentElement.style.setProperty('--ui-scale', '1.6'));

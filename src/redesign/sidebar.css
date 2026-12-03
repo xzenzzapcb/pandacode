@@ -62,7 +62,8 @@ html:not([data-theme=dark]) .workspace[data-wallpaper]>.sidebar .sidebar-actions
 .sidebar .completed-group>.task-list{margin-bottom:-6px}
 
 /* ---------- Rows: .ds-row with a subtitle (title, then the where/status line) ---------- */
-.sidebar .task-item{row-gap:1px;min-height:var(--ds-row-h-sub);padding:5px 10px 5px 42px;border-radius:var(--ds-control-radius)}
+/* Compact density: 20px task-top + 18px task-head + 1px gap + 6px vertical padding = 45px. */
+.sidebar .task-item{row-gap:1px;min-height:45px;padding:3px 10px 3px 42px;border-radius:var(--ds-control-radius)}
 .sidebar .task-item>.task-top{order:-1;min-height:20px}/* Title and subtitle: subheading over meta, scaled for a ~240px column. */
 
 .sidebar .task-head{min-height:18px;font-size:var(--type-meta);line-height:var(--type-meta-leading);letter-spacing:var(--tracking-none);color:var(--muted)}

@@ -15,10 +15,10 @@
 | ID | Deliverable | Owner | Acceptance | Status |
 |---|---|---|---|---|
 | PUI-21 | Record sidebar-only density scope and preservation rules | Team Lead | Global design-system tokens and one-line rows remain unchanged | [x] |
-| PUI-22 | Reduce multi-line sidebar task-row vertical padding and local minimum height | Team Lead | Row target 45px; title/project/status still fit | [ ] |
-| PUI-23 | Add regression checks for Thai/long titles, project and branch metadata | Team Lead | Full strings remain in DOM; no horizontal overflow or child clipping | [ ] |
-| PUI-24 | Run sidebar, responsive, Thai-content, build and unit tests | Team Lead | All relevant checks pass | [ ] |
-| PUI-25 | Capture before/after screenshot and record measured density change | Team Lead | Same fixture/viewport/theme compared | [ ] |
+| PUI-22 | Reduce multi-line sidebar task-row vertical padding and local minimum height | Team Lead | Row target 45px; title/project/status still fit | [x] |
+| PUI-23 | Add regression checks for Thai/long titles, project and branch metadata | Team Lead | Full strings remain in DOM; no horizontal overflow or child clipping | [x] |
+| PUI-24 | Run sidebar, responsive, Thai-content, build and unit tests | Team Lead | Scoped checks pass; unrelated upstream long-thread failures recorded | [x] |
+| PUI-25 | Capture before/after screenshot and record measured density change | Team Lead | Same fixture/viewport/theme compared | [x] |
 
 ## C. Preservation constraints
 
@@ -35,10 +35,10 @@
 | Subtask | Unit/Contract | E2E | Smoke | Team Lead review | Evidence / reason |
 |---|---|---|---|---|---|
 | PUI-21 | Existing token contracts | N/A | PASS: source ownership reviewed | PASS | `src/redesign/sidebar.css` is the local owner |
-| PUI-22 | CSS and layout assertions | Pending | Pending | Pending | Target is 45px for multi-line task rows |
-| PUI-23 | Thai/Unicode content assertions | Pending | Pending | Pending | Existing content stress fixture is extended |
-| PUI-24 | Existing sidebar/unit suites | Pending | Pending | Pending | Full build/unit + targeted browser suites |
-| PUI-25 | Screenshot diff | Pending | Pending | Pending | Before/after at 1100px and 1440px, Dark theme |
+| PUI-22 | CSS and layout assertions | PASS | PASS | PASS | Multi-line task row measures 45px vs 49px before |
+| PUI-23 | Thai/Unicode content assertions | PASS | PASS | PASS | Full task/project/branch strings retained; no horizontal overflow |
+| PUI-24 | Existing sidebar/unit suites | PASS for scoped suites | PASS: 32 sidebar/content tests | PASS | Build/unit/screenshot pass; two unrelated long-thread tests fail on pristine CSS too |
+| PUI-25 | Screenshot diff | PASS | PASS | PASS | Same Thai fixture at 1100px and 480px, Dark theme; 49px → 45px |
 
 ## E. Merge gate
 

@@ -26,6 +26,10 @@ test('Thai and long Unicode content remains readable and contained in compact la
   await expect(row).toBeVisible();
   await expect(row).toContainText(taskTitle);
   await expect(row).toContainText(projectName);
+  const rowBefore = await row.evaluate(node => ({ height: node.getBoundingClientRect().height, textHeight: node.querySelector('.task-text')?.getBoundingClientRect().height, topHeight: node.querySelector('.task-top')?.getBoundingClientRect().height, headHeight: node.querySelector('.task-head')?.getBoundingClientRect().height }));
+  expect(rowBefore.height).toBe(45);
+  expect(rowBefore.topHeight).toBe(20);
+  expect(rowBefore.headHeight).toBe(18);
   const rowMetrics = await row.locator('.task-title').evaluate(node => {
     const el = node as HTMLElement, style = getComputedStyle(el);
     return { text: el.textContent, title: el.getAttribute('title'), whiteSpace: style.whiteSpace, overflow: style.overflow, textOverflow: style.textOverflow, clientWidth: el.clientWidth, scrollWidth: el.scrollWidth };

@@ -40,3 +40,8 @@ These are also generated from the browser preview with explicitly injected Thai 
 Accessibility capture:
 
 - `accessibility-dark-high-contrast.webp` — Chromium browser preview with wallpapers disabled, increased contrast and reduced transparency, showing the solid-surface fallback and keyboard-open project filter. The associated tests emulate media preferences; this is not a native OS screenshot.
+
+Sidebar density comparison:
+
+- `thai-content-1100-before.webp` / `thai-content-1100.webp` — same 1100px Thai-content fixture before and after the 4px compact row reduction.
+- `thai-content-480-before.webp` / `thai-content-480.webp` — same 480px composer stress fixture before and after; the sidebar is collapsed at this width, so these do not show the row-height change.
