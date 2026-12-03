@@ -36,3 +36,7 @@ Additional content stress captures:
 - `thai-content-480.webp` — the same Thai composer text at 480px; the prompt scrolls internally at its 180px cap while the page remains within the viewport.
 
 These are also generated from the browser preview with explicitly injected Thai fixture strings, not live project data.
+
+Accessibility capture:
+
+- `accessibility-dark-high-contrast.webp` — Chromium browser preview with wallpapers disabled, increased contrast and reduced transparency, showing the solid-surface fallback and keyboard-open project filter. The associated tests emulate media preferences; this is not a native OS screenshot.
