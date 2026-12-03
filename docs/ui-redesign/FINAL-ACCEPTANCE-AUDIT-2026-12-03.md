@@ -4,7 +4,7 @@
 **Repository:** `xzenzzapcb/pandacode`  
 **Branch:** `feature/ui-redesign/minimal-premium`  
 **Base:** `origin/main` at `20a00a40` (PandaCode 0.3.171)  
-**Reviewed range:** 10 commits ahead of `main`
+**Reviewed range:** feature branch compared with `main`; no base divergence
 
 ## Result
 
@@ -36,7 +36,7 @@ Browser preview fixtures and Chromium do not establish real-provider behavior or
 
 ## Git and release disposition
 
-- Branch is 10 commits ahead / 0 behind `origin/main`.
+- Branch is ahead of `origin/main` and 0 commits behind; exact ahead count is intentionally left to GitHub as the branch receives review follow-ups.
 - Working tree was clean before this audit; generated screenshot changes were restored.
 - Draft PR #1 is open for review: https://github.com/xzenzzapcb/pandacode/pull/1.
 - No merge, release or native-platform acceptance is claimed. Keep the two known baseline failures and native-platform checks explicit as follow-up gates; do not merge until CI/review and platform acceptance are resolved.
