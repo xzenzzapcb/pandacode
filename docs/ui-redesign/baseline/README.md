@@ -29,3 +29,10 @@ Captured on 2026-12-03 from the upstream-identical PandaCode `0.3.171` baseline 
 | `responsive-matrix.json` | Measured viewport and element bounds, including overflow flag |
 
 Do not treat the sample data as product behavior evidence. Native Tauri/WKWebView, real integrations, real user data and OS-level interactions require separate smoke tests.
+
+Additional content stress captures:
+
+- `thai-content-1100.webp` — long Thai task/project/branch labels and a multiline composer at 1100px, with inspector present.
+- `thai-content-480.webp` — the same Thai composer text at 480px; the prompt scrolls internally at its 180px cap while the page remains within the viewport.
+
+These are also generated from the browser preview with explicitly injected Thai fixture strings, not live project data.

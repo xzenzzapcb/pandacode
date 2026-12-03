@@ -4,7 +4,7 @@ const port = 1438;
 const chrome = process.env.PANDACODE_TEST_CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 export default defineConfig({
   testDir: '.',
-  testMatch: ['ui-redesign-matrix.spec.ts'],
+  testMatch: ['ui-redesign-*.spec.ts'],
   timeout: 120_000,
   workers: 1,
   reporter: 'list',
