@@ -912,19 +912,20 @@ test.describe('window resize in a long thread', () => {
     await open(page);
     await expect(page.locator('#transcript [data-message-id="5159"]')).toBeAttached();
   }
-  const skipped = (page: Page) => page.locator('#transcript').evaluate(node => getComputedStyle(node.firstElementChild!).contentVisibility);
+  // The oldest drawn row is deliberately kept aside when the reader is at the tail. Measure the newest row, which is in view.
+  const skipped = (page: Page) => page.locator('#transcript').evaluate(node => { let row = node.querySelector('[data-message-id="5159"]')!; while (row.parentElement !== node) row = row.parentElement!; return getComputedStyle(row).contentVisibility; });
   const settled = (page: Page) => expect(page.locator('#transcript')).not.toHaveAttribute('data-window-resizing');
 
   test('rows skip work only while the size changes, and a following thread stays pinned', async ({ page }) => {
     await openLong(page);
     expect(await skipped(page)).toBe('visible');
-    await page.locator('#transcript').evaluate(node => {
-      const seen: string[] = (window as any).__rowStates = [];
-      new MutationObserver(() => seen.push(getComputedStyle(node.firstElementChild!).contentVisibility)).observe(node, { attributes: true, attributeFilter: ['data-window-resizing'] });
-    });
     await page.setViewportSize({ width: 1200, height: 900 });
-    await expect.poll(() => page.evaluate(() => (window as any).__rowStates)).toEqual(['auto', 'visible']);
+    // Assert during the 150ms resize window, then again after it settles. A MutationObserver callback
+    // runs after the resize handler's task and can miss the transient computed style entirely.
+    await expect(page.locator('#transcript')).toHaveAttribute('data-window-resizing', '');
+    expect(await skipped(page)).toBe('auto');
     await settled(page);
+    expect(await skipped(page)).toBe('visible');
     const gap = await page.locator('#transcript').evaluate(node => node.scrollHeight - node.scrollTop - node.clientHeight);
     expect(gap).toBeLessThanOrEqual(2);
     // A resize event with no size change (the sidebar's layout notification) is not a window drag.
@@ -935,6 +936,9 @@ test.describe('window resize in a long thread', () => {
   test('a reader scrolled up keeps their place when the width settles', async ({ page }) => {
     await openLong(page);
     const row = page.locator('#transcript [data-message-id="5081"]');
+    // The transcript opens with a bounded tail window; scroll to its top to draw the older turn containing 5081.
+    await page.locator('#transcript').evaluate(node => { node.scrollTop = 0; node.dispatchEvent(new Event('scroll')); });
+    await expect(row).toBeAttached();
     await row.evaluate(node => { const scroller = document.querySelector('#transcript')!; scroller.scrollTop += node.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 120; });
     await page.locator('#transcript').dispatchEvent('wheel', { deltaY: -10 });
     const before = await row.evaluate(node => node.getBoundingClientRect().top);

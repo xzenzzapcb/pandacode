@@ -1,0 +1,248 @@
+/* PandaCode — enterprise workspace shell.
+ * Product UI only. Preserve existing component geometry and behavior; use semantic theme tokens. */
+
+.workspace {
+  background: var(--frame, var(--bg));
+  color: var(--text);
+  gap: 0;
+}
+
+/* Navigation is a stable, quiet surface — not a floating card inside its own column. */
+.workspace > .sidebar {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  border-inline-end: 1px solid var(--ds-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.workspace > .sidebar::after { content: none; }
+.workspace > .sidebar .sidebar-bottom {
+  border-top: 1px solid var(--ds-border);
+  background: transparent;
+}
+
+/* A real application toolbar gives the workspace a clear hierarchy and orientation. */
+.workspace > .main-pane {
+  min-width: 0;
+  background: var(--panel-surface, var(--bg));
+}
+.workspace > .main-pane > .workspace-header {
+  min-height: var(--header-height, var(--titlebar-height));
+  padding-inline: 24px;
+  border-bottom: 1px solid var(--ds-border);
+  background: var(--panel-surface, var(--bg));
+  box-shadow: none;
+}
+.workspace > .main-pane > .workspace-header .header-leading {
+  min-width: 0;
+  gap: 12px;
+}
+.workspace > .main-pane > .workspace-header .breadcrumb {
+  max-width: min(48vw, 560px);
+  color: var(--muted);
+}
+.workspace > .main-pane > .work-area {
+  min-width: 0;
+  background: var(--panel-surface, var(--bg));
+}
+
+/* Conversation canvas: generous reading measure, consistent rhythm, no unnecessary decoration. */
+.workspace .conversation-pane .transcript {
+  scrollbar-gutter: stable;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+.workspace .conversation-pane .transcript > *,
+.workspace .conversation-pane #stream-region > * {
+  width: min(100%, var(--reading-width, 860px));
+}
+.workspace .conversation-pane .message-meta {
+  gap: 9px;
+  margin-bottom: 10px;
+}
+.workspace .conversation-pane .message-content {
+  line-height: var(--type-prose-leading);
+}
+.workspace .conversation-pane .turn-card {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-card-radius);
+  background: var(--ds-card);
+  box-shadow: var(--ds-shadow-card);
+}
+
+/* Composer is the primary action surface: clear boundary, restrained elevation and strong focus. */
+.workspace .conversation-pane .composer-area {
+  width: 100%;
+  max-width: none;
+  padding: 12px clamp(16px, 3vw, 36px) 20px;
+  background: linear-gradient(to bottom, transparent, var(--panel-surface, var(--bg)) 42%);
+}
+.workspace .conversation-pane .composer-area .composer {
+  width: min(100%, 900px);
+  max-width: 900px;
+  margin-inline: auto;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-card-radius);
+  background: var(--ds-card-inner, var(--bg));
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--text) 5%, transparent), 0 14px 36px color-mix(in srgb, var(--text) 5%, transparent);
+}
+.workspace .conversation-pane .composer-area .composer:focus-within {
+  border-color: color-mix(in srgb, var(--focus) 62%, var(--ds-border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 13%, transparent), 0 14px 36px color-mix(in srgb, var(--text) 6%, transparent);
+}
+.workspace .conversation-pane .composer textarea {
+  min-height: 84px;
+  padding: 17px 18px 10px;
+}
+.workspace .conversation-pane .composer-toolbar {
+  padding: 0 12px 12px;
+}
+.workspace .conversation-pane .send-button {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: var(--ds-control-radius);
+  background: var(--ds-primary-bg);
+  color: var(--ds-primary-fg);
+}
+
+/* Inspector is a first-class workspace panel, separated by a precise divider. */
+.workspace > .inspector {
+  border-inline-start: 1px solid var(--ds-border);
+  outline: 0;
+  background: var(--panel-surface, var(--bg));
+  box-shadow: none;
+}
+.workspace > .inspector > .inspector-strip {
+  min-height: 48px;
+  padding-inline: 12px;
+  border-bottom: 1px solid var(--ds-border);
+  background: var(--panel-surface, var(--bg));
+  box-shadow: none;
+}
+.workspace > .inspector > .inspector-content {
+  background: var(--panel-surface, var(--bg));
+}
+
+/* Consistent, restrained interactive states across the shell. */
+.workspace :is(.sidebar button, .workspace-header button, .inspector button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.workspace :is(.sidebar button, .workspace-header button, .inspector button):hover {
+  transition: background-color var(--ds-ease-out) ease-out, color var(--ds-ease-out) ease-out;
+}
+
+@media (max-width: 920px) {
+  .workspace > .main-pane > .workspace-header { padding-inline: 16px; }
+  .workspace .conversation-pane .transcript { padding-inline: 20px; }
+  .workspace .conversation-pane .composer-area { padding-inline: 14px; }
+}
+@media (max-width: 650px) {
+  .workspace > .sidebar { border-inline-end: 0; }
+  .workspace > .main-pane > .workspace-header { padding-inline: 10px; }
+  .workspace .conversation-pane .transcript { padding-inline: 12px; }
+  .workspace .conversation-pane .composer-area { padding: 8px 8px 12px; }
+  .workspace .conversation-pane .composer-area .composer { max-width: 100%; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .workspace .conversation-pane .composer-area { background: var(--panel-surface, var(--bg)); }
+  .workspace .conversation-pane .composer-area .composer { box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace :is(.composer, .sidebar button, .workspace-header button, .inspector button) { transition: none; }
+}
+
+/* ---------- Enterprise compact density ----------
+ * Reduce chrome and control height without shrinking type or removing information.
+ * The 45px task rows remain unchanged so two-line project/status labels stay legible. */
+.workspace > .main-pane > .workspace-header {
+  padding-inline: 18px;
+  gap: 12px;
+}
+.workspace .conversation-pane .transcript {
+  padding-top: 20px;
+  padding-bottom: 18px;
+  padding-inline: clamp(18px, 3vw, 40px);
+}
+.workspace .conversation-pane .message-meta {
+  gap: 7px;
+  margin-bottom: 7px;
+}
+.workspace .conversation-pane .composer-area {
+  padding: 8px clamp(14px, 2.5vw, 28px) 12px;
+}
+.workspace .conversation-pane .composer-area .composer {
+  gap: 2px;
+}
+.workspace .conversation-pane .composer-input textarea {
+  min-height: 52px;
+  padding: 12px 0 6px 12px;
+}
+.workspace .conversation-pane .composer-toolbar {
+  padding: 0 8px 8px;
+}
+.workspace .conversation-pane .composer-actions { gap: 6px; }
+.workspace .conversation-pane .composer-actions > [data-action="attach"] {
+  width: 32px;
+  height: 32px;
+}
+.workspace .conversation-pane .composer-pill,
+html[data-theme] .workspace .conversation-pane .composer-area .composer-pill > .send-button {
+  min-width: 56px;
+  width: 56px;
+  height: 32px;
+}
+.workspace .conversation-pane .composer-steer-bar {
+  min-height: 30px;
+  gap: 6px;
+}
+.workspace .conversation-pane .composer-steer-bar > .icon-button,
+.workspace .conversation-pane .composer-steer-bar > .steer-button {
+  width: 28px;
+  height: 28px;
+}
+.workspace .conversation-pane .composer-tray {
+  gap: 0;
+}
+.workspace .conversation-pane .composer-tray :is(.model-picker,.mode-picker,.composer-team-button,.composer-saver-button,.composer-council-button),
+.workspace .conversation-pane .composer-tray .composer-context > :is(.composer-computer,.composer-local,.branch-chip,.link-chip) {
+  height: 32px;
+  padding-inline: 6px;
+  gap: 5px;
+}
+.workspace .conversation-pane .composer-tray :is(.mode-picker,.composer-team-button,.composer-saver-button,.composer-council-button),
+.workspace .conversation-pane .composer-tray .composer-context > :is(.composer-computer,.composer-local) {
+  min-width: 32px;
+}
+.workspace > .inspector > .inspector-strip {
+  padding-inline: 8px;
+}
+.workspace > .inspector > .inspector-content {
+  padding-top: 2px;
+}
+
+/* Denser sidebar controls; preserve the established 45px task-row reading height. */
+.sidebar .sidebar-actions { margin-bottom: 4px; }
+.sidebar .sidebar-actions > button,
+html[data-theme] .sidebar .sidebar-actions > .new-task-button {
+  height: 32px;
+}
+.sidebar-search {
+  height: 30px;
+  margin-bottom: 7px;
+}
+.sidebar .group-heading { min-height: 30px; }
+.sidebar .sidebar-projects { min-height: 29px; }
+
+@media (max-width: 920px) {
+  .workspace > .main-pane > .workspace-header { padding-inline: 14px; }
+  .workspace .conversation-pane .transcript { padding-inline: 18px; }
+}
+@media (max-width: 650px) {
+  .workspace > .main-pane > .workspace-header { padding-inline: 9px; }
+  .workspace .conversation-pane .transcript { padding: 14px 12px 12px; }
+  .workspace .conversation-pane .composer-area { padding: 6px 8px 8px; }
+  .workspace .conversation-pane .composer-input textarea { min-height: 48px; }
+}

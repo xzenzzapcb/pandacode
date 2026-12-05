@@ -35,6 +35,7 @@ import './redesign/inspector.css';
 import './redesign/settings.css';
 import './redesign/board.css';
 import './redesign/bots.css';
+import './redesign/workspace.css';
 import './voice-dictation.css';
 import { mountActionDock, mountAgents, snapDockDuring } from './action-dock';
 import { watchErrorDockOverlap } from './error-dock-overlap';
